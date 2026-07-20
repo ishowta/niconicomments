@@ -162,10 +162,10 @@ class BaseComment implements IComment {
       x: posX,
       y: posY,
     };
-    this._drawBackgroundColor(posX, posY);
+    //this._drawBackgroundColor(posX, posY);
     this._draw(posX, posY, cursor);
-    this._drawRectColor(posX, posY);
-    this._drawCollision(posX, posY, showCollision);
+    //this._drawRectColor(posX, posY);
+    //this._drawCollision(posX, posY, showCollision);
     this._drawDebugInfo(posX, posY);
   }
 
@@ -181,15 +181,6 @@ class BaseComment implements IComment {
     }
     if (this.image) {
       this.renderer.save();
-      if (this.comment._live) {
-        this.renderer.setGlobalAlpha(config.contextFillLiveOpacity);
-      } else {
-        this.renderer.setGlobalAlpha(1);
-      }
-      if (this.comment.button && !this.comment.button.hidden) {
-        const button = this.getButtonImage(posX, posY, cursor);
-        button && this.renderer.drawImage(button, posX, posY);
-      }
       this.renderer.drawImage(this.image, posX, posY);
       this.renderer.restore();
     }
@@ -242,7 +233,7 @@ class BaseComment implements IComment {
     if (isDebug) {
       this.renderer.save();
       this.renderer.setFont(parseFont("defont", 30));
-      this.renderer.setFillStyle("#ff00ff");
+      this.renderer.setFillStyle("#ff0000");
       this.renderer.fillText(this.comment.mail.join(","), posX, posY + 30);
       this.renderer.restore();
     }

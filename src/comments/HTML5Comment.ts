@@ -276,11 +276,9 @@ class HTML5Comment extends BaseComment {
       this.comment.height +
         (((paddingTop + 1) * this.comment.lineHeight) / scale) * drawScale,
     );
-    image.setStrokeStyle(getStrokeColor(this.comment));
-    image.setFillStyle(this.comment.color);
-    image.setLineWidth(getConfig(config.contextLineWidth, false));
-    image.setFont(parseFont(this.comment.font, fontSize));
-    image.setScale(drawScale);
+    image.setStrokeStyle("blue");
+    image.setFillStyle("blue");
+    image.setFont(parseFont("defont", 30));
     let lineCount = 0;
     if (!typeGuard.internal.HTML5Fonts(this.comment.font))
       throw new TypeGuardError();
@@ -300,8 +298,9 @@ class HTML5Comment extends BaseComment {
         const posY =
           (this.comment.lineHeight * (lineCount + 1 + paddingTop) + offsetY) /
           scale;
-        image.strokeText(line, 0, posY);
-        image.fillText(line, 0, posY);
+        console.log("st", 0, posY);
+        image.strokeText("hello", 0, posY);
+        //image.fillText("hello", 0, posY);
         lineCount += 1;
       }
     }
